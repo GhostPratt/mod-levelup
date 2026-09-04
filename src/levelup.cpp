@@ -22,11 +22,11 @@ class levelup : public PlayerScript
 public:
     levelup() : PlayerScript("levelup") {}
 
-    void OnLogin(Player* player) override
+    void OnPlayerLogin(Player* /*player*/) override
     {
 
     }
-    void OnLevelChanged(Player* player, uint8 oldLevel) override {
+    void OnPlayerLevelChanged(Player* player, uint8 /*oldLevel*/) override {
 
         if (sConfigMgr->GetOption<bool>("levelup.Enable", true)) {
 
@@ -40,10 +40,13 @@ public:
                 } while (result->NextRow());
             }
 
+            if (itemlist.empty())
+                return;
+
             int size = itemlist.size();
             random_device rd;
             mt19937 gen(rd());
-            uniform_int_distribution<> distr(0, size);
+            uniform_int_distribution<> distr(0, size - 1);
             auto itemlistFront = itemlist.begin();
             advance(itemlistFront, distr(gen));
             int item = *itemlistFront;
@@ -58,6 +61,9 @@ public:
                     stackList.emplace_back(entry);
                 } while (stackResult->NextRow());
             }
+            if (stackList.empty())
+                return;
+
             auto stacklistFront = stackList.begin();
             int stackSize = *stacklistFront;
 
@@ -118,10 +124,17 @@ public:
             } while (result->NextRow());
         }
 
+        if (itemlist.empty())
+        {
+            handler->SendSysMessage("No items found");
+            handler->SetSentErrorMessage(true);
+            return false;
+        }
+
         int size = itemlist.size();
         random_device rd;
         mt19937 gen(rd());
-        uniform_int_distribution<> distr(0, size);
+        uniform_int_distribution<> distr(0, size - 1);
         auto itemlistFront = itemlist.begin();
         advance(itemlistFront, distr(gen));
         int item = *itemlistFront;
@@ -143,6 +156,13 @@ public:
                 stackList.emplace_back(entry);
             } while (stackResult->NextRow());
         }
+        if (stackList.empty())
+        {
+            handler->SendSysMessage("Item has no stack size");
+            handler->SetSentErrorMessage(true);
+            return false;
+        }
+
         auto stacklistFront = stackList.begin();
         int stackSize = *stacklistFront;
 
