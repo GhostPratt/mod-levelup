@@ -2,8 +2,48 @@
 
 ###################################################################################################
 #	LEVEL UP CHAOS REWARDS
+#
+#	".reload config" applies changes to every setting below.
 ###################################################################################################
 
-# Enable the module? (1: true | 0: false)
+#
+#    levelup.Enable
+#        Description: Give a random item from item_template, as a full stack, on every level
+#                     change.
+#        Default:     1 - (Enabled)
+#                     0 - (Disabled)
+#
 
 levelup.Enable = 1
+
+#
+#    levelup.MailWhenBagsFull
+#        Description: When the reward, or part of a stack, does not fit in the bags, mail it
+#                     to the character instead of dropping it.
+#                     Random bots (mod-playerbots) never get the mail. Alt bots and self-bots
+#                     do.
+#                     Items the character cannot hold more of (unique or limited items) are
+#                     never mailed.
+#                     The mail comes from the character with GM stationery, so it is deleted,
+#                     not returned, when it expires.
+#        Default:     1 - (Enabled)
+#                     0 - (Disabled)
+#
+
+levelup.MailWhenBagsFull = 1
+
+#
+#    levelup.MailSubject
+#        Description: Subject of that mail.
+#        Default:     "Level-up reward"
+#
+
+levelup.MailSubject = "Level-up reward"
+
+#
+#    levelup.MailBody
+#        Description: Body of that mail.
+#        Default:     "Your bags were full, so your level-up reward was mailed to you."
+#
+
+levelup.MailBody = "Your bags were full, so your level-up reward was mailed to you."
